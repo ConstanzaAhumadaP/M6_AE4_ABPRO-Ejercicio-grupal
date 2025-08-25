@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    {{ evento_form.as_p }}
+    
+    <h3>Participantes</h3>
+    <input type="hidden" name="total_participantes" value="{{ total_participantes }}">
+    {% for form in participante_forms %}
+        <fieldset>
+            {{ form.as_p }}
+        </fieldset>
+    {% endfor %}
+    
+    <button type="submit">Registrar Evento</button>
+</form>
+{% endblock %}
